@@ -1,0 +1,28 @@
+/* Extensión visual de la paleta EV05. No modifica los estilos de P05. */
+.booking-nav { display:flex; gap:18px; flex-wrap:wrap; }
+.demo-notice { margin:0 auto; max-width:970px; padding:8px 12px; font-size:12px; background:#f0f7f5; border-left:3px solid var(--teal); }
+.professional-avatar { display:grid; place-items:center; background:var(--mint); border-radius:50%; width:44px; height:44px; font-weight:700; color:var(--navy); }
+.schedule-card { display:grid; grid-template-columns:1fr 1fr; gap:28px; padding:24px; border:1px solid var(--line); border-radius:8px; }
+.schedule-card h2 { font-size:19px; text-transform:capitalize; }
+.calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; margin-bottom:14px; }
+.calendar-grid span { text-align:center; font-size:12px; font-weight:bold; }
+.calendar-grid button,.time-grid button,.filter-tabs button { border:1px solid var(--line); border-radius:4px; min-height:36px; color:var(--navy); background:#fff; }
+.calendar-grid button[aria-pressed=true],.time-grid button[aria-pressed=true],.filter-tabs button[aria-pressed=true] { background:var(--teal); border-color:var(--teal); color:white; }
+.time-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.time-grid button { min-height:44px; }
+.date-label { display:block; font-weight:bold; margin-bottom:5px; }
+#appointmentDate { font:inherit; border:1px solid #aeb8bf; border-radius:4px; width:100%; padding:9px; color:var(--ink); }
+.validation { color:#9b2525; padding:10px; background:#fff0f0; }
+.confirmation-panel { border:1px solid var(--line); padding:28px; max-width:700px; margin:auto; text-align:center; }
+.success-icon { display:grid; place-items:center; width:58px; height:58px; border-radius:50%; background:var(--teal); color:white; font-size:32px; margin:0 auto 15px; }
+.appointment-summary { display:grid; grid-template-columns:1fr 2fr; gap:8px 15px; text-align:left; background:#f2f7f5; padding:18px; }
+.appointment-summary dt { color:var(--muted); } .appointment-summary dd { font-weight:bold; margin:0; overflow-wrap:anywhere; }
+.accent-btn { background:var(--orange); }
+.filter-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0; }
+.filter-tabs button { padding:8px 16px; }
+.appointment-list { display:grid; gap:12px; margin-bottom:18px; }
+.appointment-card { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; border:1px solid var(--line); border-left:4px solid var(--teal); padding:16px; }
+.appointment-card h2 { font-size:18px; margin:0 0 6px; } .appointment-card p { margin:0 0 6px; }
+.status-pill { display:inline-block; color:var(--teal); background:#e5f2ee; padding:4px 8px; font-size:12px; font-weight:bold; }
+.appointment-detail { width:100%; border-top:1px solid var(--line); padding-top:10px; }
+@media(max-width:800px){.schedule-card{grid-template-columns:1fr;gap:15px;padding:14px;}.booking-nav{gap:10px;}.confirmation-panel{padding:16px;}.confirmation-panel .actions{flex-wrap:wrap;}.calendar-grid{gap:3px;}.calendar-grid button{padding:2px;}.demo-notice{margin:0 8px;}}

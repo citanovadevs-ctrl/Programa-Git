@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {SERVICIOS} from '../src/data/servicios.js';
+import {fechaValida, asignarProfesional, crearCita, filtrarCitas, leerCitas, guardarCitas, STORAGE_KEY} from '../src/agendamiento/reglas.js';
+const ahora=new Date(2026,10,27,10,0);
+const datos={servicio:SERVICIOS[0],profesionalId:'pro1',fecha:'2026-11-28',hora:'09:30',citas:[],ahora};
+test('Fecha anterior, inexistente y vacía son rechazadas',()=>{for(const f of ['2026-11-26','2026-02-30','','2026-13-01'])assert.equal(fechaValida(f,ahora),false);assert.equal(fechaValida(datos.fecha,ahora),true);});
+test('Horario no permitido o pasado se rechaza',()=>{assert.equal(asignarProfesional({...datos,hora:'23:00'}),null);assert.equal(asignarProfesional({...datos,fecha:'2026-11-27',hora:'08:00'}),null);});
+test('Profesional inválido o no seleccionado se rechaza',()=>{assert.equal(asignarProfesional({...datos,profesionalId:'x'}),null);assert.equal(asignarProfesional({...datos,profesionalId:null}),null);});
+test('Cita válida conserva datos del servicio y profesional',()=>{let c=crearCita(datos,'CN-TEST');assert.equal(c.estado,'Confirmada');assert.equal(c.profesionalId,'pro1');assert.equal(c.servicio,'Corte de cabello');assert.equal(c.id,'CN-TEST');});
+test('Horario ocupado del mismo profesional se rechaza',()=>{let c=crearCita(datos,'CN-TEST');assert.equal(asignarProfesional({...datos,citas:[c]}),null);assert.throws(()=>crearCita({...datos,citas:[c]},'CN-2'));});
+test('Cualquiera disponible asigna otro profesional libre',()=>{let c=crearCita(datos,'CN-TEST');assert.equal(asignarProfesional({...datos,profesionalId:'pro3',citas:[c]}).id,'pro2');});
+test('Sin profesionales libres no se ofrece horario',()=>{let c=crearCita(datos,'CN-1');let c2=crearCita({...datos,profesionalId:'pro2'},'CN-2');assert.equal(asignarProfesional({...datos,profesionalId:'pro3',citas:[c,c2]}),null);});
+test('La consulta por filtros diferencia próximas y canceladas',()=>{let c=crearCita(datos,'CN-1');let cancelada={...c,id:'CN-2',estado:'Cancelada'};assert.equal(filtrarCitas([c,cancelada],'proximas',ahora).length,1);assert.equal(filtrarCitas([c,cancelada],'canceladas',ahora)[0].id,'CN-2');assert.equal(filtrarCitas([c,cancelada],'historial',ahora).length,2);});
+test('Persistencia aislada guarda y recupera la cita',()=>{let map=new Map();let storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};assert.deepEqual(leerCitas(storage),[]);let c=crearCita(datos,'CN-1');guardarCitas(storage,[c]);assert.deepEqual(leerCitas(storage),[c]);assert.equal(map.has(STORAGE_KEY),true);});
+test('Persistencia rechaza contenido corrupto',()=>{assert.throws(()=>leerCitas({getItem:()=>'{bad'}));assert.throws(()=>leerCitas({getItem:()=>'{"no":"array"}'}));});
