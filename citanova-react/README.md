@@ -1,34 +1,93 @@
-# CitaNOVA React · contribución P05
+# CitaNOVA React
 
-GA7-220501096-AA4-EV03. Base inicial para Andrey: selección de servicio. Conserva nombres, precios, duración, paleta e indicador de pasos de la EV05. Catálogo ilustrativo, sin API, sin MySQL y sin reservas reales. P06, P07, P12 y P08 no están implementadas en esta base. La pantalla temporal de resumen solo comprueba el contrato del componente.
+## Evidencia GA7-220501096-AA4-EV03
 
-## Ejecutar
+Componente front-end del proyecto formativo.
 
-Node.js 22.12 o superior (recomendado Node 22 LTS actualizado), npm y Git. Desde esta carpeta:
+### Aprendices
 
-```bash
-npm install
-npm test
-npm run build
-npm run dev
-```
+- Fredy Alberto Castañeda Ramírez
+- Andrey Yamá Manihuari
 
-Abrir http://localhost:5173/; Ctrl+C detiene Vite. Si el puerto está ocupado, cerrar la instancia anterior. `npm install` crea `package-lock.json`: incluirlo en Git. No subir `node_modules` ni `dist`. No se requieren Tomcat ni MySQL.
+Ficha: 3336091 - SENA ADSO
+Instructor: Julián Pirabán
 
-## Verificación
+## Alcance funcional
 
-- P05 muestra tres tarjetas y Continuar deshabilitado inicialmente.
-- Seleccionar Manicure: tarjeta marcada, mensaje y botón habilitado.
-- Cambiar a Corte de cabello: solo una tarjeta seleccionada.
-- Continuar: resumen con el servicio correcto; Volver a servicios conserva la selección.
-- Volver: entrada de prueba; Seleccionar servicio retorna a P05.
-- Responsive: en modo dispositivo 390 px, una columna sin desplazamiento horizontal.
-- `npm test` verifica la lógica de catálogo (no sustituye las pruebas visuales).
+- P05: selección de servicios.
+- P06: selección del profesional.
+- P07: selección de fecha y horario.
+- Revisión de los datos del agendamiento.
+- P12: confirmación exitosa de la cita.
+- P08: consulta, detalle y filtros de citas.
+- Validación de horarios ocupados.
+- Persistencia mediante localStorage.
+- Diseño responsive.
 
-## Contrato de integración
+El módulo utiliza datos académicos de demostración.
+No realiza reservas reales ni conexiones con MySQL.
+No incluye cancelación ni reprogramación.
 
-`SelectorServicio({ servicios, servicioId, onSeleccionar, onContinuar, onVolver })`: `servicioId` es el ID de catálogo o null; `onSeleccionar(id)` cambia estado; `onContinuar(servicio)` recibe el objeto seleccionado; `onVolver()` delega navegación. El padre deberá sustituir la vista de resumen por P06 y reiniciar las selecciones dependientes cuando cambie el servicio. Los identificadores srv1–srv3 son de demostración, no IDs de MySQL.
+## Tecnologías verificadas
 
-## Versionamiento
+- React 19.2.0
+- Vite 7.3.8
+- Node.js 22.23.5
+- npm 10.9.9
+- JavaScript, JSX y CSS
+- Git y GitHub
 
-Rama `andrey-react-servicios` a partir de `origin/dev`. Usar el repositorio existente https://github.com/citanovadevs-ctrl/Programa-Git. No crear otro repositorio ni modificar backend-jdbc o citanova-web. PR con base `dev` y compare `andrey-react-servicios`. Registrar la ejecución real en `docs/RESULTADOS_P05.md`.
+## Instalación y ejecución
+
+Desde la carpeta citanova-react:
+
+    npm ci
+    npm test
+    npm run build
+    npm run dev
+
+Abrir http://127.0.0.1:5173/
+
+No se requiere iniciar Tomcat ni MySQL.
+
+## Resultados de calidad
+
+- Pruebas unitarias: 13 aprobadas, 0 fallidas.
+- Etapas funcionales manuales: 10 verificadas.
+- Pruebas Selenium E2E: 10 aprobadas, 0 fallidas.
+- Tiempo de ejecución E2E: 42,014 segundos.
+- Capturas automáticas: 14.
+- Responsive: emulación de 390 x 844 px.
+- Última auditoría npm: 0 vulnerabilidades detectadas.
+- Compilación Vite: exitosa.
+
+Las pruebas unitarias, manuales y E2E corresponden
+a niveles de validación complementarios.
+
+## Trabajo colaborativo
+
+Andrey: componente P05, pruebas de catálogo y evidencias.
+
+Fredy: componentes de agendamiento, integración,
+validaciones, seguridad y automatización E2E.
+
+## Automatización y evidencias
+
+Código de automatización:
+../citanova-automation-react/
+
+Resultados de Andrey:
+../evidencias/Capturas_P05/
+
+Resultados automatizados:
+../evidencias/Resultados_E2E_React/
+
+Registro de pruebas P05:
+docs/RESULTADOS_P05.md
+
+Alcance del agendamiento:
+docs/ALCANCE_FREDY.md
+
+## Repositorio
+
+https://github.com/citanovadevs-ctrl/Programa-Git

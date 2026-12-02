@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.citanova.automation.CitaNovaReactE2ETest
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 42.01 s -- in com.citanova.automation.CitaNovaReactE2ETest

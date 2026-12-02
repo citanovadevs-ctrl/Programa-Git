@@ -37,7 +37,7 @@ export default function SelectorServicio({ servicios, servicioId, onSeleccionar,
           </article>
         ))}
       </div>
-      <p className="hint">Disponibilidad ilustrativa; la selección del profesional se integrará en P06.</p>
+      <p className="hint">Disponibilidad ilustrativa. Podrás seleccionar tu profesional en el siguiente paso.</p>
       <p role="status" className="selection-status" data-testid="selection-status">
         {seleccionado ? `Servicio seleccionado: ${seleccionado.nombre}` : 'Selecciona un servicio para continuar.'}
       </p>

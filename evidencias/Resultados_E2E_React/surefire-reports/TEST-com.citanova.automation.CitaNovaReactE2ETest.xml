@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.citanova.automation.CitaNovaReactE2ETest" time="42.014" tests="10" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="user.timezone" value="America/Bogota"/>
+    <property name="os.name" value="Windows 10"/>
+    <property name="os.version" value="10.0"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.version" value="21.0.11"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="headless" value="false"/>
+    <property name="baseUrl" value="http://127.0.0.1:5173/"/>
+    <property name="java.vendor" value="Azul Systems, Inc."/>
+  </properties>
+  <testcase name="catalog" classname="com.citanova.automation.CitaNovaReactE2ETest" time="14.739">
+    <system-err><![CDATA[dic 01, 2026 11:25:00 P. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+]]></system-err>
+  </testcase>
+  <testcase name="service" classname="com.citanova.automation.CitaNovaReactE2ETest" time="2.7">
+    <system-err><![CDATA[dic 01, 2026 11:25:03 P. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+]]></system-err>
+  </testcase>
+  <testcase name="professional" classname="com.citanova.automation.CitaNovaReactE2ETest" time="2.685">
+    <system-err><![CDATA[dic 01, 2026 11:25:06 P. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+]]></system-err>
+  </testcase>
+  <testcase name="schedule" classname="com.citanova.automation.CitaNovaReactE2ETest" time="2.945">
+    <system-err><![CDATA[dic 01, 2026 11:25:08 P. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+]]></system-err>
+  </testcase>
+  <testcase name="confirmation" classname="com.citanova.automation.CitaNovaReactE2ETest" time="2.926">
+    <system-err><![CDATA[dic 01, 2026 11:25:11 P. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+]]></system-err>
+  </testcase>
+  <testcase name="detail" classname="com.citanova.automation.CitaNovaReactE2ETest" time="2.997">
+    <system-err><![CDATA[dic 01, 2026 11:25:14 P. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+]]></system-err>
+  </testcase>
+  <testcase name="persistence" classname="com.citanova.automation.CitaNovaReactE2ETest" time="3.213">
+    <system-err><![CDATA[dic 01, 2026 11:25:17 P. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+]]></system-err>
+  </testcase>
+  <testcase name="duplicate" classname="com.citanova.automation.CitaNovaReactE2ETest" time="3.171">
+    <system-err><![CDATA[dic 01, 2026 11:25:20 P. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+]]></system-err>
+  </testcase>
+  <testcase name="filters" classname="com.citanova.automation.CitaNovaReactE2ETest" time="3.191">
+    <system-err><![CDATA[dic 01, 2026 11:25:23 P. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+]]></system-err>
+  </testcase>
+  <testcase name="responsive" classname="com.citanova.automation.CitaNovaReactE2ETest" time="3.381">
+    <system-err><![CDATA[dic 01, 2026 11:25:27 P. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+]]></system-err>
+  </testcase>
+</testsuite>
